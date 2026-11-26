@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>dem. Herbaryum — Tam ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;family=Caveat:wght@500;600&amp;family=Nunito+Sans:opsz,wght@6..12,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#D8CCB6}
+button{font-family:inherit;cursor:pointer}
+.draw{animation:nudge 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion: reduce){.draw{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 720px; box-sizing: border-box; padding: 48px 72px; background: #D8CCB6; color: #3E352B; font-family: 'Nunito Sans', system-ui, sans-serif; display: flex">
+
+<div style="position: relative; flex: 1; display: flex; box-shadow: 0 40px 60px -30px rgba(62,53,43,0.6); border-radius: 6px">
+
+<section aria-label="Seans sayfası" style="position: relative; flex: 1; box-sizing: border-box; padding: 56px 64px; border-radius: 6px 0 0 6px; background-color: #FBF8F1; background-image: linear-gradient(90deg, transparent 88%, rgba(62,53,43,0.12) 100%), radial-gradient(rgba(91,70,54,0.14) 1px, transparent 1.2px); background-size: 100% 100%, 22px 22px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; color: #6E8A66">13 Kasım · 4. sayfa</p>
+<p style="margin: 0; font-family: 'Newsreader', serif; font-style: italic; font-size: 22px; color: #5E5648">Lavandula angustifolia — lavanta</p>
+<div role="timer" aria-label="Kalan süre 18 dakika 42 saniye" style="margin-top: 18px; font-family: 'Newsreader', serif; font-size: 210px; font-weight: 300; line-height: 0.85; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">18:42</div>
+<p style="margin: 10px 0 0; font-family: 'Caveat', cursive; font-size: 30px; color: #B0645A">salkım 18 dakika sonra tamamlanacak</p>
+
+<ol aria-label="Çizim aşamaları" style="list-style: none; margin: 26px 0 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px">
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 6px; background: #6E8A66"></span>tohum</li>
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 6px; background: #6E8A66"></span>sap</li>
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 6px; background: #6E8A66"></span>yapraklar</li>
+<li style="display: flex; align-items: center; gap: 8px; font-weight: 700"><span style="width: 12px; height: 12px; border-radius: 6px; box-shadow: inset 0 0 0 3px #8B78B8"></span>salkım boyanıyor</li>
+<li style="display: flex; align-items: center; gap: 8px; color: #5E5648"><span style="width: 12px; height: 12px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #8F8270"></span>preslenir</li>
+</ol>
+
+<div role="toolbar" aria-label="Zamanlayıcı kontrolleri" style="margin-top: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<button style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px; border: none; border-radius: 999px; background: #3E352B; color: #FBF8F1; font-size: 15px; font-weight: 700">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+Kalemi bırak
+</button>
+<button style="height: 48px; padding: 0 16px; border: none; border-radius: 999px; background: transparent; color: #3E352B; font-size: 15px">+5 dk</button>
+<button style="height: 48px; padding: 0 16px; border: none; border-radius: 999px; background: transparent; color: #3E352B; font-size: 15px">Sayfayı sil</button>
+<button style="height: 48px; padding: 0 16px; border: none; border-radius: 999px; background: transparent; color: #3E352B; font-size: 15px">Defteri kapat</button>
+</div>
+</section>
+
+<section aria-label="Çizim sayfası" style="position: relative; flex: 1; border-radius: 0 6px 6px 0; overflow: hidden; background-color: #FBF8F1; background-image: linear-gradient(270deg, transparent 88%, rgba(62,53,43,0.14) 100%), radial-gradient(rgba(91,70,54,0.14) 1px, transparent 1.2px); background-size: 100% 100%, 22px 22px">
+<span style="position: absolute; top: 18px; right: 40px; width: 110px; height: 26px; background: rgba(168,195,160,0.6); transform: rotate(4deg)"></span>
+<svg viewBox="0 0 600 760" preserveAspectRatio="xMidYMid meet" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" aria-hidden="true">
+<defs><filter id="wash" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>
+<path d="M300 720 C296 600 304 480 300 230" stroke="#5B4636" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+<path d="M300 720 C297 600 305 480 302 232" stroke="#5B4636" stroke-width="0.7" fill="none" opacity="0.5"></path>
+<g filter="url(#wash)" opacity="0.5"><path d="M300 600 C260 580 236 540 230 500 C262 520 290 560 300 600 Z" fill="#A8C3A0"></path><path d="M300 560 C340 540 362 500 368 460 C336 480 310 520 300 560 Z" fill="#A8C3A0"></path><path d="M300 660 C270 650 250 630 244 600 C270 610 292 630 300 660 Z" fill="#A8C3A0"></path></g>
+<path d="M300 600 C260 580 236 540 230 500 C262 520 290 560 300 600 Z" fill="#A8C3A0" fill-opacity="0.75" stroke="#5B4636" stroke-width="1"></path>
+<path d="M300 560 C340 540 362 500 368 460 C336 480 310 520 300 560 Z" fill="#A8C3A0" fill-opacity="0.75" stroke="#5B4636" stroke-width="1"></path>
+<path d="M300 660 C270 650 250 630 244 600 C270 610 292 630 300 660 Z" fill="#A8C3A0" fill-opacity="0.75" stroke="#5B4636" stroke-width="1"></path>
+<g filter="url(#wash)" opacity="0.55" fill="#C3B6DA"><ellipse cx="300" cy="300" rx="34" ry="110"></ellipse></g>
+<g fill="#B7A6D6" fill-opacity="0.85" stroke="#5B4636" stroke-width="0.9">
+<ellipse cx="296" cy="392" rx="11" ry="15"></ellipse>
+<ellipse cx="288" cy="362" rx="11" ry="16"></ellipse><ellipse cx="312" cy="362" rx="11" ry="16"></ellipse>
+<ellipse cx="286" cy="330" rx="11" ry="16"></ellipse><ellipse cx="314" cy="330" rx="11" ry="16"></ellipse>
+<ellipse cx="287" cy="298" rx="11" ry="16"></ellipse><ellipse cx="313" cy="298" rx="11" ry="16"></ellipse>
+<ellipse cx="289" cy="266" rx="10" ry="15"></ellipse><ellipse cx="311" cy="266" rx="10" ry="15"></ellipse>
+</g>
+<g fill="none" stroke="#4A4A48" stroke-width="1" stroke-dasharray="3 4" opacity="0.6">
+<ellipse cx="290" cy="236" rx="9" ry="14"></ellipse><ellipse cx="310" cy="236" rx="9" ry="14"></ellipse><ellipse cx="300" cy="208" rx="9" ry="14"></ellipse>
+</g>
+<g transform="translate(338 150) rotate(35)"><g class="draw">
+<rect x="-7" y="-130" width="14" height="110" fill="#F1D98B" stroke="#5B4636" stroke-width="0.8"></rect>
+<rect x="-7" y="-142" width="14" height="12" fill="#E9B8B0" stroke="#5B4636" stroke-width="0.8"></rect>
+<path d="M-7 -20 L7 -20 L0 0 Z" fill="#E8D2B0" stroke="#5B4636" stroke-width="0.8"></path>
+<path d="M-2.5 -7 L2.5 -7 L0 0 Z" fill="#4A4A48"></path>
+</g></g>
+<path d="M420 300 C390 296 360 300 336 300" stroke="#5B4636" stroke-width="1.2" fill="none"></path>
+<path d="M344 294 L334 300 L344 306" stroke="#5B4636" stroke-width="1.2" fill="none"></path>
+<text x="426" y="306" font-family="Caveat, cursive" font-size="28" fill="#3E352B">salkım · 9/12</text>
+<path d="M150 520 C180 524 210 522 232 516" stroke="#5B4636" stroke-width="1.2" fill="none"></path>
+<path d="M222 510 L233 516 L223 523" stroke="#5B4636" stroke-width="1.2" fill="none"></path>
+<text x="40" y="526" font-family="Caveat, cursive" font-size="28" fill="#3E352B">yapraklar tamam</text>
+<text x="300" y="748" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="18" fill="#5E5648">Lavandula · 50 dk · 4/4</text>
+</svg>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

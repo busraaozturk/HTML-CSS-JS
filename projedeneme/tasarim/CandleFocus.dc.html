@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>dem. Mum Işığı — Tam ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0A08}
+button{font-family:inherit;cursor:pointer}
+.flick{animation:flick 3.2s ease-in-out infinite}
+.flame{animation:sway 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{0%,100%{opacity:.14}35%{opacity:.22}60%{opacity:.11}80%{opacity:.19}}
+@keyframes sway{0%,100%{transform:skewX(0deg) scaleY(1)}30%{transform:skewX(2.5deg) scaleY(1.04)}70%{transform:skewX(-2deg) scaleY(.97)}}
+@media (prefers-reduced-motion: reduce){.flick,.flame{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: radial-gradient(circle at 72% 62%, #3B2414 0%, #1E140D 26%, #0E0A08 58%); color: #F3E6D3; font-family: 'Manrope', system-ui, sans-serif">
+
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" aria-hidden="true">
+<rect x="770" y="70" width="540" height="500" fill="#0F151C"></rect>
+<path d="M800 100 l-6 22 M870 150 l-6 22 M940 92 l-6 22 M1010 170 l-6 22 M1080 110 l-6 22 M1150 160 l-6 22 M1220 96 l-6 22 M1280 180 l-6 22 M820 230 l-6 22 M900 280 l-6 22 M980 240 l-6 22 M1060 300 l-6 22 M1130 250 l-6 22 M1200 320 l-6 22 M1270 270 l-6 22 M810 380 l-6 22 M880 430 l-6 22 M950 370 l-6 22 M1030 450 l-6 22 M1110 400 l-6 22 M1180 470 l-6 22 M1260 420 l-6 22 M840 520 l-6 22 M1000 520 l-6 22 M1160 530 l-6 22 M1240 520 l-6 22" stroke="#7C93AA" stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+<circle cx="860" cy="200" r="4" fill="#7C93AA" opacity="0.3"></circle>
+<circle cx="1190" cy="380" r="3" fill="#7C93AA" opacity="0.3"></circle>
+<circle cx="980" cy="470" r="5" fill="#7C93AA" opacity="0.25"></circle>
+<rect x="770" y="70" width="540" height="500" fill="none" stroke="#24190F" stroke-width="20"></rect>
+<rect x="1031" y="70" width="18" height="500" fill="#24190F"></rect>
+<rect x="770" y="311" width="540" height="18" fill="#24190F"></rect>
+<rect x="752" y="570" width="576" height="16" fill="#2E2014"></rect>
+
+<rect x="0" y="760" width="1440" height="140" fill="#1A120C"></rect>
+<rect x="0" y="758" width="1440" height="3" fill="#3A2819"></rect>
+
+<circle class="flick" cx="1040" cy="{{flameY}}" r="260" fill="#FFB86B"></circle>
+<circle cx="1040" cy="{{flameY}}" r="90" fill="#FFB86B" opacity="0.14"></circle>
+
+<rect x="998" y="400" width="84" height="{{ghostH}}" rx="4" fill="none" stroke="#F3E6D3" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="5 7"></rect>
+<text x="1100" y="408" font-family="Manrope, sans-serif" font-size="12" fill="#8F7E69">50 dk</text>
+<text x="1100" y="{{topLabelY}}" font-family="Manrope, sans-serif" font-size="12" fill="#C9B79D">şimdi</text>
+
+<ellipse cx="1040" cy="764" rx="104" ry="13" fill="#4A3322"></ellipse>
+<ellipse cx="1040" cy="760" rx="104" ry="9" fill="#6B4A33"></ellipse>
+<path d="M968 760 C972 748 984 750 990 744 L1090 744 C1096 750 1108 748 1112 760 Z" fill="#E6D6BC"></path>
+<rect x="998" y="{{top}}" width="84" height="{{bodyH}}" rx="4" fill="#F1E4CF"></rect>
+<rect x="1062" y="{{top}}" width="20" height="{{bodyH}}" fill="#D9C8AE"></rect>
+<path d="M1003 {{top}} v{{drip1}} a6 6 0 0 0 12 0 v-{{drip1}} z" fill="#FAF0DF"></path>
+<path d="M1046 {{top}} v{{drip2}} a5 5 0 0 0 10 0 v-{{drip2}} z" fill="#FAF0DF"></path>
+<ellipse cx="1040" cy="{{top}}" rx="40" ry="5" fill="#E6D6BC"></ellipse>
+<path d="M1040 {{top}} L1040 {{wickY}}" stroke="#2A1E16" stroke-width="2.5" stroke-linecap="round"></path>
+<g class="flame">
+<path d="{{flameOuter}}" fill="#FFB86B"></path>
+<path d="{{flameInner}}" fill="#FFF1C9"></path>
+</g>
+
+<path d="M866 704 C861 728 865 750 880 756 C895 750 899 728 894 704 Z" fill="#9E3A22" stroke="#E9C9A0" stroke-width="1.5"></path>
+<path d="M867 716 C866 732 869 748 880 752 C891 748 894 732 893 716 Z" fill="#B8462C"></path>
+<ellipse cx="880" cy="760" rx="28" ry="5" fill="#E9C9A0"></ellipse>
+<path d="M874 694 c-5 -8 5 -12 0 -22" stroke="#E9C9A0" stroke-opacity="0.45" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+<path d="M886 692 c-5 -8 5 -12 0 -20" stroke="#E9C9A0" stroke-opacity="0.35" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+
+<rect x="1170" y="738" width="150" height="22" rx="2" fill="#5A2E24"></rect>
+<rect x="1180" y="716" width="136" height="22" rx="2" fill="#2E3F3A"></rect>
+<rect x="1166" y="696" width="142" height="20" rx="2" fill="#7A5539"></rect>
+<rect x="1174" y="744" width="140" height="2" fill="#E9C9A0" opacity="0.4"></rect>
+</svg>
+
+<header style="position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 28px 48px">
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; color: rgba(243,230,211,0.7)">dem.</span>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #BFAE98">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 13l-1 3"></path><path d="M12 15l-1 3"></path><path d="M16 13l-1 3"></path><path d="M7 10a4 4 0 0 1 1-7.9A5 5 0 0 1 17.6 5 3.5 3.5 0 0 1 17 10z"></path></svg>
+Yağmur sesi · %40
+</span>
+</header>
+
+<main style="position: absolute; top: 210px; left: 110px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #BFAE98">Odak · 4. mum / 4</p>
+<div role="timer" aria-label="Kalan süre" style="font-family: 'Instrument Serif', serif; font-size: 290px; line-height: 0.86; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #F3E6D3; text-shadow: 0 0 80px rgba(255,170,90,0.22)">{{time}}</div>
+<p style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px; color: #FFC98C">mumun {{minsLeft}} dakikası kaldı</p>
+
+<div role="toolbar" aria-label="Zamanlayıcı kontrolleri" style="display: flex; align-items: center; gap: 4px; margin-top: 54px; margin-left: -14px; flex-wrap: wrap">
+<button style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: none; border-radius: 12px; background: transparent; color: #F3E6D3; font-size: 15px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+Söndürmeden duraklat
+</button>
+<span aria-hidden="true" style="color: #6B5B49">·</span>
+<button style="min-height: 48px; padding: 0 14px; border: none; border-radius: 12px; background: transparent; color: #BFAE98; font-size: 15px">+5 dk</button>
+<span aria-hidden="true" style="color: #6B5B49">·</span>
+<button style="min-height: 48px; padding: 0 14px; border: none; border-radius: 12px; background: transparent; color: #BFAE98; font-size: 15px">Baştan</button>
+<span aria-hidden="true" style="color: #6B5B49">·</span>
+<button style="min-height: 48px; padding: 0 14px; border: none; border-radius: 12px; background: transparent; color: #BFAE98; font-size: 15px">Üfle ve bitir</button>
+</div>
+<p style="margin: 0; font-size: 12px; color: #A8957F">Fare durunca bu satır da kaybolur · boşluk = duraklat · Esc = çık</p>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"progress":{"editor":"range","default":62.6,"min":0,"max":100,"step":0.1,"unit":"%"},"minutes":{"editor":"int","default":50,"min":1,"max":180},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var p = Math.max(0, Math.min(100, this.props.progress ?? 62.6)) / 100;
+    var total = (this.props.minutes ?? 50) * 60;
+    var left = Math.round(total * (1 - p));
+    var mm = Math.floor(left / 60), ss = left % 60;
+    var top = Math.round(760 - 340 * (1 - p) - 20);
+    var flameOuter = 'M1040 ' + (top - 64) + ' C1055 ' + (top - 40) + ' 1053 ' + (top - 20) + ' 1040 ' + (top - 12) + ' C1027 ' + (top - 20) + ' 1025 ' + (top - 40) + ' 1040 ' + (top - 64) + ' Z';
+    var flameInner = 'M1040 ' + (top - 42) + ' C1047 ' + (top - 30) + ' 1046 ' + (top - 20) + ' 1040 ' + (top - 15) + ' C1034 ' + (top - 20) + ' 1033 ' + (top - 30) + ' 1040 ' + (top - 42) + ' Z';
+    return {
+      time: (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss,
+      minsLeft: Math.max(1, Math.ceil(left / 60)),
+      top: top,
+      bodyH: 760 - top,
+      ghostH: Math.max(0, top - 400),
+      topLabelY: top + 4,
+      wickY: top - 10,
+      flameY: top - 34,
+      drip1: Math.round(18 + 30 * p),
+      drip2: Math.round(10 + 18 * p),
+      flameOuter: flameOuter,
+      flameInner: flameInner
+    };
+  }
+}
+</script>
+</body>
+</html>

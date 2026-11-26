@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>dem. — Mobil tam ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120F26}
+button{font-family:inherit;cursor:pointer}
+.tw{animation:twinkle 5s ease-in-out infinite}
+.glow{animation:breathe 6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes breathe{0%,100%{opacity:.16}50%{opacity:.3}}
+@media (prefers-reduced-motion: reduce){.tw,.glow{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: linear-gradient(180deg, #120F26 0%, #251C48 36%, #5A3563 60%, #B9604F 74%, #EFA46A 82%); color: #F6EBDD; font-family: 'DM Sans', system-ui, sans-serif">
+
+<svg viewBox="0 0 390 844" width="390" height="844" style="position: absolute; inset: 0; display: block" aria-hidden="true">
+<g fill="#F6EBDD">
+<circle cx="30" cy="70" r="1.1"></circle><circle class="tw" cx="96" cy="40" r="1.4"></circle><circle cx="170" cy="86" r="0.9"></circle>
+<circle cx="250" cy="52" r="1.2"></circle><circle class="tw" cx="340" cy="96" r="1.4"></circle><circle cx="360" cy="190" r="0.9" opacity="0.7"></circle>
+<circle cx="24" cy="220" r="0.9" opacity="0.7"></circle><circle cx="300" cy="300" r="0.8" opacity="0.5"></circle><circle cx="60" cy="340" r="0.8" opacity="0.5"></circle>
+</g>
+<path d="M45 600 A150 150 0 0 1 345 600" stroke="#F6EBDD" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" fill="none"></path>
+<path d="M45 600 A150 150 0 0 1 254.6 462.3" stroke="#F2B36B" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" fill="none"></path>
+<circle class="glow" cx="254.6" cy="462.3" r="56" fill="#FFC27A"></circle>
+<circle cx="254.6" cy="462.3" r="16" fill="#FFE2A8"></circle>
+<path d="M0 600 C80 575 160 595 240 582 C300 572 350 588 390 578 L390 844 L0 844 Z" fill="#6A3A5C"></path>
+<path d="M0 650 C90 625 180 655 270 640 C320 632 360 642 390 636 L390 844 L0 844 Z" fill="#3E2448"></path>
+<path d="M0 720 C100 690 200 715 280 700 C330 692 370 698 390 696 L390 844 L0 844 Z" fill="#1D1430"></path>
+<path d="M0 717 C100 687 200 712 280 697" stroke="#F2B36B" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round" fill="none" clip-path="inset(0 174px 0 0)"></path>
+<g transform="translate(216 706) scale(1.3)">
+<circle class="glow" cx="9.5" cy="-6" r="14" fill="#FFC97A"></circle>
+<path d="M-5 0 L-4 -14 Q0 -17 4 -14 L5 0 Z" fill="#0E0A1C"></path>
+<circle cx="0" cy="-19" r="3.6" fill="#0E0A1C"></circle>
+<path d="M3 -11 L9 -8.5" stroke="#0E0A1C" stroke-width="1.6" stroke-linecap="round"></path>
+<circle cx="9.5" cy="-6" r="2.6" fill="#FFD88F"></circle>
+</g>
+</svg>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 24px 24px">
+<span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 24px; font-weight: 500; color: rgba(246,235,221,0.75)">dem.</span>
+<span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(246,235,221,0.8)">Odak · 4/4</span>
+</div>
+
+<div style="position: absolute; top: 96px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0 0 8px; font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; color: #F8D5AE">güneşin batmasına 19 dakika</p>
+<div role="timer" aria-label="Kalan süre 18 dakika 42 saniye" style="display: flex; flex-direction: column; align-items: center; font-family: 'Fraunces', serif; font-weight: 300; font-size: 168px; line-height: 0.84; letter-spacing: -0.05em; font-variant-numeric: tabular-nums">
+<span>18</span>
+<span style="color: #F8D5AE">42</span>
+</div>
+</div>
+
+<div role="toolbar" aria-label="Zamanlayıcı kontrolleri" style="position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 999px; background: rgba(14,10,28,0.6); border: 1px solid rgba(246,235,221,0.14); backdrop-filter: blur(14px)">
+<button aria-label="Sıfırla" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; color: #F6EBDD; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+</button>
+<button style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border-radius: 24px; border: none; background: #F6EBDD; color: #1B1430; font-size: 15px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+Duraklat
+</button>
+<button aria-label="Kapat" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; color: #F6EBDD; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

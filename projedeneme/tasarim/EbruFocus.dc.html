@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>dem. Ebru — Tam ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFE7D5}
+button{font-family:inherit;cursor:pointer}
+.ripple{animation:ripple 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ripple{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion: reduce){.ripple{animation:none;opacity:.35}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: #EFE7D5; color: #1F2A44; font-family: 'Work Sans', system-ui, sans-serif">
+
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" aria-hidden="true">
+<defs>
+<filter id="marble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.0045 0.009" numOctaves="3" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="90"></feDisplacementMap></filter>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="1"></feTurbulence><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.06 0"></feColorMatrix></filter>
+</defs>
+<g filter="url(#marble)">
+<g fill="#1F3A68"><circle cx="120" cy="90" r="9"></circle><circle cx="300" cy="60" r="6"></circle><circle cx="470" cy="380" r="7"></circle><circle cx="1400" cy="420" r="8"></circle><circle cx="200" cy="300" r="5"></circle></g>
+<g fill="#B5342B"><circle cx="420" cy="110" r="7"></circle><circle cx="80" cy="420" r="6"></circle><circle cx="1180" cy="860" r="9"></circle><circle cx="860" cy="760" r="6"></circle></g>
+<g fill="#D9A33A"><circle cx="250" cy="200" r="8"></circle><circle cx="560" cy="470" r="6"></circle><circle cx="1050" cy="820" r="7"></circle><circle cx="1400" cy="300" r="6"></circle></g>
+<g fill="#3A8FA3"><circle cx="360" cy="260" r="6"></circle><circle cx="40" cy="220" r="7"></circle><circle cx="930" cy="860" r="8"></circle></g>
+
+<circle cx="980" cy="350" r="250" fill="#1F3A68"></circle><circle cx="980" cy="350" r="220" fill="#E9DFC8"></circle><circle cx="980" cy="350" r="196" fill="#B5342B"></circle><circle cx="980" cy="350" r="166" fill="#D9A33A"></circle><circle cx="980" cy="350" r="140" fill="#E9DFC8"></circle><circle cx="980" cy="350" r="112" fill="#3A8FA3"></circle><circle cx="980" cy="350" r="80" fill="#1F3A68"></circle><circle cx="980" cy="350" r="48" fill="#E9DFC8"></circle><circle cx="980" cy="350" r="20" fill="#B5342B"></circle>
+<circle cx="1290" cy="660" r="170" fill="#3E7A5E"></circle><circle cx="1290" cy="660" r="142" fill="#E9DFC8"></circle><circle cx="1290" cy="660" r="116" fill="#D9A33A"></circle><circle cx="1290" cy="660" r="84" fill="#B5342B"></circle><circle cx="1290" cy="660" r="52" fill="#E9DFC8"></circle><circle cx="1290" cy="660" r="22" fill="#1F3A68"></circle>
+<circle cx="640" cy="150" r="120" fill="#B5342B"></circle><circle cx="640" cy="150" r="96" fill="#E9DFC8"></circle><circle cx="640" cy="150" r="72" fill="#1F3A68"></circle><circle cx="640" cy="150" r="44" fill="#D9A33A"></circle><circle cx="640" cy="150" r="18" fill="#E9DFC8"></circle>
+<circle cx="1340" cy="150" r="100" fill="#D9A33A"></circle><circle cx="1340" cy="150" r="74" fill="#1F3A68"></circle><circle cx="1340" cy="150" r="46" fill="#E9DFC8"></circle><circle cx="1340" cy="150" r="18" fill="#B5342B"></circle>
+<circle cx="760" cy="660" r="80" fill="#3A8FA3"></circle><circle cx="760" cy="660" r="58" fill="#E9DFC8"></circle><circle cx="760" cy="660" r="34" fill="#B5342B"></circle>
+<circle cx="120" cy="120" r="60" fill="#D9A33A"></circle><circle cx="120" cy="120" r="38" fill="#B5342B"></circle><circle cx="120" cy="120" r="16" fill="#E9DFC8"></circle>
+</g>
+
+<circle class="ripple" cx="560" cy="420" r="30" fill="none" stroke="#B5342B" stroke-width="1.5"></circle>
+<circle cx="560" cy="420" r="24" fill="#B5342B"></circle>
+<circle cx="560" cy="420" r="10" fill="#E9DFC8"></circle>
+
+<rect width="1440" height="900" filter="url(#paper)"></rect>
+</svg>
+
+<header style="position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 28px 48px">
+<span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 32px; font-weight: 500; color: #1F2A44">dem.</span>
+</header>
+
+<main style="position: absolute; left: 90px; bottom: 120px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 4px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #3C4560">Odak · Taş ebru · 4/4</p>
+<div role="timer" aria-label="Kalan süre 18 dakika 42 saniye" style="font-family: 'Cormorant Garamond', serif; font-size: 240px; font-weight: 500; line-height: 0.82; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #1F2A44">18:42</div>
+<p style="margin: 14px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; color: #6B3E26">13 damla düştü, 7 damla kaldı</p>
+<div role="img" aria-label="20 damladan 13'ü düştü" style="display: flex; gap: 7px; margin-top: 10px">
+<span style="width: 10px; height: 10px; border-radius: 5px; background: #1F3A68"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #B5342B"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #D9A33A"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #3A8FA3"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #1F3A68"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #B5342B"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #D9A33A"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #3E7A5E"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #1F3A68"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #B5342B"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #D9A33A"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #3A8FA3"></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #B5342B; box-shadow: 0 0 0 3px #EFE7D5, 0 0 0 4.5px #B5342B"></span>
+<span style="width: 10px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(31,42,68,0.4)"></span><span style="width: 10px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(31,42,68,0.4)"></span><span style="width: 10px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(31,42,68,0.4)"></span><span style="width: 10px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(31,42,68,0.4)"></span><span style="width: 10px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(31,42,68,0.4)"></span><span style="width: 10px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(31,42,68,0.4)"></span><span style="width: 10px; height: 10px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(31,42,68,0.4)"></span>
+</div>
+</main>
+
+<div role="toolbar" aria-label="Zamanlayıcı kontrolleri" style="position: absolute; right: 48px; bottom: 48px; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(239,231,213,0.88); box-shadow: 0 10px 30px -12px rgba(31,42,68,0.35)">
+<button style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border: none; border-radius: 24px; background: #1F2A44; color: #F3EDE0; font-size: 15px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+Duraklat
+</button>
+<button style="height: 48px; padding: 0 16px; border: none; border-radius: 24px; background: transparent; color: #1F2A44; font-size: 15px">Bir damla daha (+5 dk)</button>
+<button style="height: 48px; padding: 0 16px; border: none; border-radius: 24px; background: transparent; color: #1F2A44; font-size: 15px">Şimdi kâğıda al</button>
+<button aria-label="Tam ekrandan çık" style="width: 48px; height: 48px; border: none; border-radius: 24px; background: transparent; color: #1F2A44; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg>
+</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

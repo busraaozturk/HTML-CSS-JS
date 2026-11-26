@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>dem. — Tam ekran zamanlayıcı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120F26}
+a{color:#F6EBDD}a:hover{color:#F2B36B}
+button{font-family:inherit;cursor:pointer}
+.tw{animation:twinkle 5s ease-in-out infinite}
+.tw2{animation:twinkle 7s ease-in-out infinite 2s}
+.glow{animation:breathe 6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes breathe{0%,100%{opacity:.16}50%{opacity:.3}}
+@media (prefers-reduced-motion: reduce){.tw,.tw2,.glow{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: linear-gradient(180deg, #120F26 0%, #251C48 34%, #5A3563 58%, #B9604F 74%, #EFA46A 84%); color: #F6EBDD; font-family: 'DM Sans', system-ui, sans-serif">
+
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" aria-hidden="true">
+<defs>
+<clipPath id="walked"><rect x="0" y="0" width="{{charX}}" height="900"></rect></clipPath>
+</defs>
+<g fill="#F6EBDD">
+<circle cx="84" cy="62" r="1.4"></circle>
+<circle class="tw" cx="196" cy="128" r="1.8"></circle>
+<circle cx="312" cy="48" r="1"></circle>
+<circle cx="268" cy="214" r="1.2" opacity="0.8"></circle>
+<circle class="tw2" cx="420" cy="96" r="1.5"></circle>
+<circle cx="508" cy="34" r="1"></circle>
+<circle cx="146" cy="290" r="1" opacity="0.7"></circle>
+<circle cx="372" cy="318" r="0.9" opacity="0.6"></circle>
+<circle cx="604" cy="142" r="1.1"></circle>
+<circle cx="690" cy="62" r="1.4" opacity="0.9"></circle>
+<circle class="tw" cx="812" cy="40" r="1.7"></circle>
+<circle cx="902" cy="118" r="1"></circle>
+<circle cx="1004" cy="54" r="1.3"></circle>
+<circle class="tw2" cx="1116" cy="150" r="1.6"></circle>
+<circle cx="1210" cy="74" r="1"></circle>
+<circle cx="1302" cy="196" r="1.2" opacity="0.8"></circle>
+<circle class="tw" cx="1374" cy="58" r="1.5"></circle>
+<circle cx="1272" cy="300" r="0.9" opacity="0.6"></circle>
+<circle cx="1182" cy="262" r="1" opacity="0.6"></circle>
+<circle cx="56" cy="204" r="1.1" opacity="0.8"></circle>
+<circle cx="40" cy="380" r="0.8" opacity="0.45"></circle>
+<circle cx="1400" cy="400" r="0.8" opacity="0.45"></circle>
+<circle cx="556" cy="250" r="0.8" opacity="0.6"></circle>
+<circle cx="980" cy="230" r="0.9" opacity="0.6"></circle>
+</g>
+<path d="M200 700 A520 520 0 0 1 1240 700" stroke="#F6EBDD" stroke-opacity="0.3" stroke-width="2.5" stroke-dasharray="1 12" stroke-linecap="round" fill="none"></path>
+<path d="{{trail}}" stroke="#F2B36B" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" fill="none"></path>
+<circle cx="200" cy="700" r="3" fill="#F2B36B"></circle>
+<circle class="glow" cx="{{sunX}}" cy="{{sunY}}" r="96" fill="#FFC27A"></circle>
+<circle cx="{{sunX}}" cy="{{sunY}}" r="46" fill="#FFC27A" opacity="0.22"></circle>
+<circle cx="{{sunX}}" cy="{{sunY}}" r="26" fill="#FFE2A8"></circle>
+<path d="M0 690 C200 640 380 670 560 650 C760 628 940 680 1120 640 C1260 612 1360 630 1440 620 L1440 900 L0 900 Z" fill="#6A3A5C"></path>
+<path d="M369 651 L381 641 L393 651 Z" fill="#3E2648"></path>
+<rect x="372" y="650" width="18" height="13" fill="#3E2648"></rect>
+<rect x="378" y="654" width="5" height="5" fill="#FFC97A"></rect>
+<path d="M0 750 C180 710 360 740 520 720 C700 698 860 750 1040 730 C1220 710 1340 725 1440 715 L1440 900 L0 900 Z" fill="#3E2448"></path>
+<rect x="1178" y="698" width="5" height="22" fill="#2B1A3A"></rect>
+<circle cx="1180" cy="688" r="18" fill="#2B1A3A"></circle>
+<circle cx="1166" cy="699" r="12" fill="#2B1A3A"></circle>
+<circle cx="1195" cy="699" r="12" fill="#2B1A3A"></circle>
+<path d="M0 820 C240 780 420 810 640 790 C860 770 1060 812 1260 788 C1350 778 1400 782 1440 780 L1440 900 L0 900 Z" fill="#1D1430"></path>
+<path clip-path="url(#walked)" d="M0 817 C240 777 420 807 640 787 C860 767 1060 809 1260 785 C1350 775 1400 779 1440 777" stroke="#F2B36B" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round" fill="none"></path>
+<g transform="translate({{charX}} {{charY}}) scale(1.6)">
+<circle class="glow" cx="9.5" cy="-6" r="16" fill="#FFC97A"></circle>
+<path d="M-5 0 L-4 -14 Q0 -17 4 -14 L5 0 Z" fill="#0E0A1C"></path>
+<circle cx="0" cy="-19" r="3.6" fill="#0E0A1C"></circle>
+<path d="M3 -11 L9 -8.5" stroke="#0E0A1C" stroke-width="1.6" stroke-linecap="round"></path>
+<circle cx="9.5" cy="-6" r="2.6" fill="#FFD88F"></circle>
+</g>
+</svg>
+
+<header style="position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 44px">
+<span style="font-family: 'Fraunces', serif; font-style: italic; font-size: 28px; font-weight: 500; color: rgba(246,235,221,0.7)">dem.</span>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(246,235,221,0.8)">
+<span style="width: 7px; height: 7px; border-radius: 4px; background: #F2B36B"></span>
+Şafak → Gün batımı
+</span>
+</header>
+
+<div style="position: absolute; top: 210px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 0 24px">
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(246,235,221,0.8)">Odak · 4. tur / 4</p>
+<div role="timer" aria-label="Kalan süre" style="font-family: 'Fraunces', serif; font-size: 248px; font-weight: 300; letter-spacing: -0.045em; line-height: 0.9; font-variant-numeric: tabular-nums; color: #F6EBDD">{{time}}</div>
+<p style="margin: 18px 0 0; font-family: 'Fraunces', serif; font-style: italic; font-size: 30px; color: #F8D5AE">güneşin batmasına {{minsLeft}} dakika</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: rgba(246,235,221,0.85)">Sonra 10 dakika mola — çay demlenir.</p>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px">
+<p style="margin: 0; font-size: 12px; color: rgba(246,235,221,0.8)">Kontroller 3 sn sonra sönecek</p>
+<div role="toolbar" aria-label="Zamanlayıcı kontrolleri" style="display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 999px; background: rgba(14,10,28,0.6); border: 1px solid rgba(246,235,221,0.14); backdrop-filter: blur(14px)">
+<button aria-label="Sıfırla" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; color: #F6EBDD; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+</button>
+<button style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px 0 18px; border-radius: 24px; border: none; background: #F6EBDD; color: #1B1430; font-size: 15px; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+Duraklat
+<kbd style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; padding: 2px 6px; border-radius: 5px; background: rgba(27,20,48,0.1); color: #3A2F55">boşluk</kbd>
+</button>
+<button style="height: 48px; padding: 0 16px; border-radius: 24px; border: none; background: transparent; color: #F6EBDD; font-size: 15px">+5 dk</button>
+<span style="width: 1px; height: 24px; background: rgba(246,235,221,0.18); margin: 0 4px"></span>
+<button aria-label="Ortam sesi: yağmur" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; color: #F6EBDD; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+</button>
+<button aria-label="Tam ekrandan çık" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; color: #F6EBDD; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg>
+</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"progress":{"editor":"range","default":62.6,"min":0,"max":100,"step":0.1,"unit":"%"},"minutes":{"editor":"int","default":50,"min":1,"max":180},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  bez(a, b, c, d, t) {
+    var u = 1 - t;
+    return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
+  }
+  ridgeY(x) {
+    var segs = [
+      [0, 820, 240, 780, 420, 810, 640, 790],
+      [640, 790, 860, 770, 1060, 812, 1260, 788],
+      [1260, 788, 1350, 778, 1400, 782, 1440, 780]
+    ];
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      if (x <= s[6] || i === segs.length - 1) {
+        var lo = 0, hi = 1;
+        for (var k = 0; k < 30; k++) {
+          var m = (lo + hi) / 2;
+          if (this.bez(s[0], s[2], s[4], s[6], m) < x) lo = m; else hi = m;
+        }
+        return this.bez(s[1], s[3], s[5], s[7], (lo + hi) / 2);
+      }
+    }
+    return 800;
+  }
+  renderVals() {
+    var p = Math.max(0, Math.min(100, this.props.progress ?? 62.6)) / 100;
+    var total = (this.props.minutes ?? 50) * 60;
+    var left = Math.round(total * (1 - p));
+    var mm = Math.floor(left / 60), ss = left % 60;
+    var a = Math.PI * (1 - p);
+    var sx = 720 + 520 * Math.cos(a), sy = 700 - 520 * Math.sin(a);
+    var cx = 80 + p * 1280;
+    var cy = this.ridgeY(cx) + 1;
+    return {
+      time: (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss,
+      minsLeft: Math.max(1, Math.ceil(left / 60)),
+      sunX: sx.toFixed(1),
+      sunY: sy.toFixed(1),
+      trail: 'M200 700 A520 520 0 0 1 ' + sx.toFixed(1) + ' ' + sy.toFixed(1),
+      charX: cx.toFixed(1),
+      charY: cy.toFixed(1)
+    };
+  }
+}
+</script>
+</body>
+</html>

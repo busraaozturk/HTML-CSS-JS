@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>dem. Kalkış — Ana ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F11}
+a{color:#A9A79F;text-decoration:none}a:hover{color:#F5B82E}
+button,input{font-family:inherit}
+button{cursor:pointer}
+input:focus{outline:2px solid #F5B82E;outline-offset:3px}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; padding: 34px 60px 44px; background: #0E0F11; color: #F2EFE6; font-family: 'Barlow', system-ui, sans-serif; display: flex; flex-direction: column; gap: 30px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#" aria-label="dem. ana sayfa" style="display: flex; align-items: center; gap: 14px; color: #F2EFE6; font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: 0.02em">DEM<span style="color: #F5B82E">.</span><span style="font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: #A9A79F">KALKIŞ TERMİNALİ</span></a>
+<nav aria-label="Ana menü" style="display: flex; gap: 30px; font-size: 15px; flex-wrap: wrap">
+<a href="#" style="min-height: 44px; display: flex; align-items: center">Uçuş geçmişi</a>
+<a href="#" style="min-height: 44px; display: flex; align-items: center">Kapılar</a>
+<a href="#" style="min-height: 44px; display: flex; align-items: center">Ayarlar</a>
+</nav>
+</header>
+
+<main style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center; flex: 1">
+
+<section aria-label="Uçuş planı" style="flex: 1 1 500px; max-width: 600px; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; color: #A9A79F">TERMİNAL SAATİ · 21:14</p>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 104px; line-height: 0.9; letter-spacing: -0.01em">Bugün nereye <span style="color: #F5B82E">uçuyoruz?</span></h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C6BC; max-width: 480px">Biniş kartını doldur. Kapı kapanınca uçuş başlar; mola zamanı geldiğinde tabela AKTARMA yazar.</p>
+
+<div role="group" aria-label="Bilet türü" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #1A1C20; align-self: flex-start; flex-wrap: wrap">
+<button aria-pressed="true" style="min-height: 44px; padding: 0 18px; border: none; border-radius: 9px; background: #F2EFE6; color: #111214; font-size: 15px; font-weight: 600">Tek yön · geri sayım</button>
+<button aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: none; border-radius: 9px; background: transparent; color: #C9C6BC; font-size: 15px">Açık bilet · kronometre</button>
+<button aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: none; border-radius: 9px; background: transparent; color: #C9C6BC; font-size: 15px">Terminal saati</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.2em; color: #A9A79F">BUGÜNÜN UÇUŞLARI</p>
+<div style="display: flex; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; white-space: pre; opacity: 0.5">
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">20:05</span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">TEZ 2.BÖLÜM  </span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)"> 3</span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">İNDİ    </span>
+</div>
+<div style="display: flex; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; white-space: pre">
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">21:15</span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">TEZ 3.BÖLÜM  </span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)"> 4</span>
+<span style="line-height: 1.6; color: #F5B82E; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">BİNİŞ   </span>
+</div>
+<div style="display: flex; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; white-space: pre">
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">22:05</span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">ÇAY MOLASI   </span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">M1</span>
+<span style="line-height: 1.6; color: #8FC7E8; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">AKTARMA </span>
+</div>
+<div style="display: flex; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 500; white-space: pre">
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">22:15</span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">E-POSTALAR   </span>
+<span style="line-height: 1.6; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)"> 5</span>
+<span style="line-height: 1.6; color: #C9C6BC; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0.6) 53%, transparent 53%), repeating-linear-gradient(90deg, #22252A 0, #22252A calc(1ch - 3px), transparent calc(1ch - 3px), transparent 1ch)">PLANLI  </span>
+</div>
+</div>
+</section>
+
+<section aria-label="Biniş kartı" style="flex: 1 1 560px; max-width: 660px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; border-radius: 20px; background: #F2EFE6; color: #111214; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8); transform: rotate(-1.5deg)">
+
+<div style="flex: 1 1 380px; padding: 28px 30px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 12px; letter-spacing: 0.22em; font-weight: 600; color: #55534C">BİNİŞ KARTI</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 700">DEM 4</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">NEREDEN</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 600; line-height: 1">Masa</span>
+</div>
+<svg width="44" height="24" viewBox="0 0 44 24" style="margin-bottom: 8px; flex: none" aria-hidden="true"><path d="M2 12 H40" stroke="#111214" stroke-width="1.5" stroke-dasharray="3 4"></path><path d="M34 6 L40 12 L34 18" stroke="#111214" stroke-width="1.5" fill="none"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0">
+<label for="dest" style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">NEREYE</label>
+<input id="dest" type="text" value="Tez — 3. bölüm" style="width: 100%; box-sizing: border-box; border: none; border-bottom: 2px solid #111214; background: transparent; padding: 0 0 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 600; color: #111214; line-height: 1">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">UÇUŞ SÜRESİ</span>
+<div role="group" aria-label="Uçuş süresi" style="display: flex; gap: 8px; flex-wrap: wrap">
+<button aria-pressed="false" style="min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(17,18,20,0.25); border-radius: 10px; background: transparent; color: #111214; font-size: 15px; font-weight: 600">25 dk</button>
+<button aria-pressed="true" style="min-height: 44px; padding: 0 16px; border: 1.5px solid #111214; border-radius: 10px; background: #111214; color: #F2EFE6; font-size: 15px; font-weight: 600">50 dk</button>
+<button aria-pressed="false" style="min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(17,18,20,0.25); border-radius: 10px; background: transparent; color: #111214; font-size: 15px; font-weight: 600">90 dk</button>
+<button aria-pressed="false" style="min-height: 44px; padding: 0 16px; border: 1.5px dashed rgba(17,18,20,0.35); border-radius: 10px; background: transparent; color: #111214; font-size: 15px">özel</button>
+</div>
+</div>
+<div style="display: flex; gap: 30px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">KAPI · SAHNE</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600">4 · Gece terminali</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">KOLTUK · SES</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600">Pencere · yağmur</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">AKTARMA</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600">10 dk çay</span>
+</div>
+</div>
+</div>
+
+<div style="flex: 0 0 170px; box-sizing: border-box; padding: 28px 24px; border-left: 2px dashed rgba(17,18,20,0.25); display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">KALKIŞ</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 700; line-height: 1">21:15</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 0.18em; color: #55534C">İNİŞ</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; line-height: 1">22:05</span>
+</div>
+<div role="img" aria-label="Barkod" style="height: 64px; background: repeating-linear-gradient(90deg, #111214 0 2px, transparent 2px 4px, #111214 4px 7px, transparent 7px 9px, #111214 9px 10px, transparent 10px 13px, #111214 13px 16px, transparent 16px 17px)"></div>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-left: 8px">
+<button style="display: flex; align-items: center; gap: 12px; padding: 19px 30px; border: none; border-radius: 14px; background: #F5B82E; color: #111214; font-size: 17px; font-weight: 600">
+Kartı onayla, kapıya git
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+</button>
+<button style="min-height: 52px; padding: 0 18px; border: 1.5px solid rgba(242,239,230,0.25); border-radius: 14px; background: transparent; color: #F2EFE6; font-size: 15px">Tam ekran · F</button>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>dem. Mum Işığı — Ana ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120D0A}
+a{color:#BFAE98;text-decoration:none}a:hover{color:#FFB86B}
+button{font-family:inherit;cursor:pointer}
+.flick{animation:flick 3.2s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.16}35%{opacity:.24}60%{opacity:.13}80%{opacity:.21}}
+@media (prefers-reduced-motion: reduce){.flick{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; padding: 36px 64px 44px; background: radial-gradient(ellipse 60% 70% at 72% 58%, #3A2516 0%, #1B130E 48%, #120D0A 100%); color: #F3E6D3; font-family: 'Manrope', system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#" aria-label="dem. ana sayfa" style="display: flex; align-items: center; gap: 8px; color: #F3E6D3; font-family: 'Instrument Serif', serif; font-size: 36px; font-style: italic; line-height: 1">dem<span style="color: #FFB86B">.</span><span style="font-family: 'Manrope', sans-serif; font-style: normal; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8957F; margin-left: 10px">mum ışığı</span></a>
+<nav aria-label="Ana menü" style="display: flex; gap: 32px; font-size: 15px; flex-wrap: wrap">
+<a href="#" style="min-height: 44px; display: flex; align-items: center">Bugün</a>
+<a href="#" style="min-height: 44px; display: flex; align-items: center">Odalar</a>
+<a href="#" style="min-height: 44px; display: flex; align-items: center">Ayarlar</a>
+</nav>
+</header>
+
+<main style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; flex: 1">
+
+<section aria-label="Seans kurulumu" style="flex: 1 1 540px; max-width: 640px; display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A8957F">Perşembe akşamı · 21:14</p>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 78px; line-height: 1.08; letter-spacing: -0.015em; color: #F3E6D3">Bu mum <button aria-label="Süre: 50 dakika, değiştir" style="font: inherit; font-style: italic; color: #FFB86B; background: none; border: none; border-bottom: 2px dashed rgba(255,184,107,0.55); padding: 0 4px; line-height: 1">50 dakika</button> yansın, sonra <button aria-label="Mola: 10 dakika, değiştir" style="font: inherit; font-style: italic; color: #FFB86B; background: none; border: none; border-bottom: 2px dashed rgba(255,184,107,0.55); padding: 0 4px; line-height: 1">10 dakika</button> çay.</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #BFAE98; max-width: 500px">Altı çizili değerlere dokun ya da raftan bir mum seç. Mum yanarken ekranda yalnızca alev, yağmur ve zaman kalır.</p>
+
+<div role="group" aria-label="Mod" style="display: flex; gap: 30px; flex-wrap: wrap">
+<button aria-pressed="true" style="padding: 10px 0; background: none; border: none; border-bottom: 2px solid #FFB86B; color: #F3E6D3; font-size: 16px; font-weight: 600">Geri sayım</button>
+<button aria-pressed="false" style="padding: 10px 0; background: none; border: none; border-bottom: 2px solid transparent; color: #BFAE98; font-size: 16px">Kronometre</button>
+<button aria-pressed="false" style="padding: 10px 0; background: none; border: none; border-bottom: 2px solid transparent; color: #BFAE98; font-size: 16px">Saat</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A8957F">Oda</p>
+<div role="group" aria-label="Oda seç" style="display: flex; gap: 10px; flex-wrap: wrap">
+<button aria-pressed="true" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 12px; border-radius: 999px; border: 1px solid #FFB86B; background: rgba(255,184,107,0.1); color: #F3E6D3; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 13l-1 3"></path><path d="M12 15l-1 3"></path><path d="M16 13l-1 3"></path><path d="M7 10a4 4 0 0 1 1-7.9A5 5 0 0 1 17.6 5 3.5 3.5 0 0 1 17 10z"></path></svg>
+Yağmurlu pencere
+</button>
+<button aria-pressed="false" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 12px; border-radius: 999px; border: 1px solid rgba(243,230,211,0.2); background: transparent; color: #BFAE98; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"></path><path d="M8 19V7"></path><path d="M12 19V4"></path><path d="m15 7 4 12"></path><path d="M3 19h18"></path></svg>
+Eski kütüphane
+</button>
+<button aria-pressed="false" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 12px; border-radius: 999px; border: 1px solid rgba(243,230,211,0.2); background: transparent; color: #BFAE98; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 6-11 4 7 2-3 6 7z"></path><path d="M14 5h.01"></path></svg>
+Dağ kulübesi
+</button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<button style="display: flex; align-items: center; gap: 12px; padding: 19px 32px 19px 26px; border: none; border-radius: 999px; background: #FFB86B; color: #1B130E; font-size: 18px; font-weight: 700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"></path><path d="M12 21v-3"></path></svg>
+Mumu yak
+</button>
+<button style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border: 1px solid rgba(243,230,211,0.22); border-radius: 999px; background: transparent; color: #F3E6D3; font-size: 15px">
+Tam ekran
+<kbd style="font-family: 'Manrope', sans-serif; font-size: 12px; padding: 2px 7px; border-radius: 6px; background: rgba(243,230,211,0.1); color: #D8C7AF">F</kbd>
+</button>
+</div>
+</section>
+
+<section aria-label="Mum rafı — süre seç" style="flex: 1 1 520px; display: flex; flex-direction: column; align-items: center">
+<div style="position: relative; width: 100%; max-width: 560px; height: 620px; display: flex; flex-direction: column; justify-content: flex-end">
+
+<div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 380px; height: 400px; border: 14px solid #24190F; border-radius: 4px; background: #121A22; overflow: hidden">
+<svg viewBox="0 0 380 400" width="100%" height="100%" style="display: block" aria-hidden="true">
+<path d="M30 20 l-5 18 M90 60 l-5 18 M150 14 l-5 18 M210 80 l-5 18 M270 30 l-5 18 M330 70 l-5 18 M60 130 l-5 18 M120 170 l-5 18 M180 120 l-5 18 M240 190 l-5 18 M300 140 l-5 18 M360 200 l-5 18 M40 250 l-5 18 M100 290 l-5 18 M160 240 l-5 18 M220 310 l-5 18 M280 260 l-5 18 M340 320 l-5 18 M70 350 l-5 18 M190 370 l-5 18 M310 380 l-5 18 M20 190 l-5 18 M250 110 l-5 18 M130 330 l-5 18" stroke="#7C93AA" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round" fill="none"></path>
+<circle cx="64" cy="90" r="3" fill="#7C93AA" opacity="0.4"></circle>
+<circle cx="300" cy="230" r="2.5" fill="#7C93AA" opacity="0.4"></circle>
+<circle cx="200" cy="300" r="3.5" fill="#7C93AA" opacity="0.35"></circle>
+<rect x="183" y="0" width="14" height="400" fill="#24190F"></rect>
+<rect x="0" y="193" width="380" height="14" fill="#24190F"></rect>
+</svg>
+</div>
+
+<div role="group" aria-label="Süre" style="position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 22px">
+<button aria-pressed="false" aria-label="25 dakikalık mum" style="width: 96px; padding: 0; border: none; background: none">
+<svg viewBox="0 0 96 300" width="96" height="300" style="display: block" aria-hidden="true">
+<rect x="30" y="190" width="36" height="90" rx="3" fill="#E8DAC2"></rect>
+<rect x="56" y="190" width="10" height="90" fill="#CDBB9F"></rect>
+<path d="M48 190 L48 182" stroke="#2A1E16" stroke-width="2" stroke-linecap="round"></path>
+<ellipse cx="48" cy="284" rx="40" ry="7" fill="#5A3E2B"></ellipse>
+<ellipse cx="48" cy="281" rx="40" ry="5" fill="#7A5539"></ellipse>
+</svg>
+</button>
+<button aria-pressed="true" aria-label="50 dakikalık mum, seçili" style="width: 96px; padding: 0; border: none; background: none">
+<svg viewBox="0 0 96 300" width="96" height="300" style="display: block; overflow: visible" aria-hidden="true">
+<circle class="flick" cx="48" cy="104" r="110" fill="#FFB86B"></circle>
+<circle cx="48" cy="104" r="40" fill="#FFB86B" opacity="0.2"></circle>
+<rect x="30" y="130" width="36" height="150" rx="3" fill="#F1E4CF"></rect>
+<rect x="56" y="130" width="10" height="150" fill="#D9C8AE"></rect>
+<path d="M33 130 v22 a4 4 0 0 0 8 0 v-22 z" fill="#FAF0DF"></path>
+<path d="M48 86 C58 102 56 116 48 122 C40 116 38 102 48 86 Z" fill="#FFB86B"></path>
+<path d="M48 100 C53 110 52 116 48 119 C44 116 43 110 48 100 Z" fill="#FFF1C9"></path>
+<path d="M48 130 L48 121" stroke="#2A1E16" stroke-width="2" stroke-linecap="round"></path>
+<ellipse cx="48" cy="284" rx="40" ry="7" fill="#5A3E2B"></ellipse>
+<ellipse cx="48" cy="281" rx="40" ry="5" fill="#8A6243"></ellipse>
+</svg>
+</button>
+<button aria-pressed="false" aria-label="90 dakikalık mum" style="width: 96px; padding: 0; border: none; background: none">
+<svg viewBox="0 0 96 300" width="96" height="300" style="display: block" aria-hidden="true">
+<rect x="30" y="60" width="36" height="220" rx="3" fill="#E8DAC2"></rect>
+<rect x="56" y="60" width="10" height="220" fill="#CDBB9F"></rect>
+<path d="M48 60 L48 52" stroke="#2A1E16" stroke-width="2" stroke-linecap="round"></path>
+<ellipse cx="48" cy="284" rx="40" ry="7" fill="#5A3E2B"></ellipse>
+<ellipse cx="48" cy="281" rx="40" ry="5" fill="#7A5539"></ellipse>
+</svg>
+</button>
+<button aria-pressed="false" aria-label="Özel süreli mum" style="width: 96px; padding: 0; border: none; background: none; color: #A8957F">
+<svg viewBox="0 0 96 300" width="96" height="300" style="display: block" aria-hidden="true">
+<rect x="30" y="150" width="36" height="130" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"></rect>
+<path d="M48 205 v20 M38 215 h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+<ellipse cx="48" cy="284" rx="40" ry="7" fill="#3F2C1F"></ellipse>
+</svg>
+</button>
+</div>
+
+<div style="position: relative; height: 16px; margin: -8px -20px 0; background: #4A3324; border-top: 2px solid #6B4A33; border-radius: 2px; box-shadow: 0 18px 40px -10px rgba(0,0,0,0.6)"></div>
+
+<div style="position: relative; display: flex; justify-content: center; gap: 22px; margin-top: 14px">
+<span style="width: 96px; text-align: center; font-size: 14px; color: #BFAE98">25 dk</span>
+<span style="width: 96px; text-align: center; font-size: 14px; color: #FFB86B; font-weight: 700">50 dk</span>
+<span style="width: 96px; text-align: center; font-size: 14px; color: #BFAE98">90 dk</span>
+<span style="width: 96px; text-align: center; font-size: 14px; color: #BFAE98">özel</span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 26px">
+<svg width="70" height="24" viewBox="0 0 70 24" aria-hidden="true">
+<rect x="4" y="12" width="10" height="8" rx="1.5" fill="#CDBB9F"></rect><path d="M9 12 v-3" stroke="#2A1E16" stroke-width="1.5"></path>
+<rect x="28" y="14" width="10" height="6" rx="1.5" fill="#CDBB9F"></rect><path d="M33 14 v-3" stroke="#2A1E16" stroke-width="1.5"></path>
+<rect x="52" y="10" width="10" height="10" rx="1.5" fill="#CDBB9F"></rect><path d="M57 10 v-3" stroke="#2A1E16" stroke-width="1.5"></path>
+<rect x="0" y="20" width="70" height="2" rx="1" fill="#4A3324"></rect>
+</svg>
+<p style="margin: 0; font-size: 14px; color: #BFAE98">Bugün 3 mum yandı · 2 sa 10 dk</p>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
