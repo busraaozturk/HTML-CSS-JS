@@ -39,17 +39,15 @@ export function useTheme() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((t) => {
-      const next = t === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch {
-        /* depolama kapalıysa sadece bu oturumda geçerli olur */
-      }
-      return next;
-    });
+  // Kullanıcının seçtiği temayı uygular ve hatırlar
+  const chooseTheme = useCallback((next) => {
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* depolama kapalıysa sadece bu oturumda geçerli olur */
+    }
+    setTheme(next);
   }, []);
 
-  return { theme, toggleTheme };
+  return { theme, chooseTheme };
 }

@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 
-/** `running` true iken her saniye artan sayaç. */
-export function useTimer(running) {
-  const [seconds, setSeconds] = useState(0);
+/** `running` true iken her saniye artan sayaç. `initial`: kayıttan devam eden oyunun süresi. */
+export function useTimer(running, initial = 0) {
+  const [seconds, setSeconds] = useState(initial);
 
   useEffect(() => {
     if (!running) return undefined;

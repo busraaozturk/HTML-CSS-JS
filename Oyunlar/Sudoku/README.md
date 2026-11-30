@@ -39,6 +39,11 @@ npm run test    # oyun mantığı testleri
 - [x] Geri al / ileri al (Ctrl+Z / Ctrl+Y; hata sayacını geri almaz)
 - [x] İpucu butonu (oyun başına 3 hak, kısayol: H) — hücreyi doldurmaz, nereye ne geleceğini gösterir
 - [x] Hata sayacı (3 hatada oyun biter; "Tekrar dene" aynı bulmacayı baştan açar)
-- [ ] Oyunu kaydet / devam et, en iyi süreler
+- [x] Yeni arayüz: sol menü, tahta kartı, 3×3 sayı tuşları, Not Al / Sil kartı
+- [x] İstatistikler (seviye başına oynanan/kazanılan, en iyi süre, seri) ve Başarımlar
+- [x] Nasıl Oynanır? ve Ayarlar (tema, istatistikleri sıfırla) pencereleri
+- [x] Rehberli tur (ilk açılışta bir kez; Nasıl Oynanır? → "Turu başlat" ile tekrar açılır)
+- [x] Sayfa her ekran boyutunda tek ekrana sığar, kaydırma yok
+- [x] Oyunu kaydet / devam et (her hamlede otomatik kaydedilir; sayfa yeniden açılınca "durduruldu" olarak kaldığı yerden gelir, oyun bitince kayıt silinir)
 - [x] Açık / koyu tema (ilk açılışta sistem temasını izler, seçim hatırlanır)
-- [ ] Ses efektleri
+- [x] Ses efektleri (Web Audio ile üretilir, dosya yok; Ayarlar'dan açılıp kapanır ve seviyesi ayarlanır, varsayılan açık %40)

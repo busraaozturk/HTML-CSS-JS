@@ -1,11 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import Header from './components/Header.jsx';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Board from './components/Board.jsx';
 import NumberPad from './components/NumberPad.jsx';
 import WinModal from './components/WinModal.jsx';
 import HintMessage from './components/HintMessage.jsx';
 import LoseModal from './components/LoseModal.jsx';
-import { PlayIcon } from './components/Icons.jsx';
+import AbandonModal from './components/AbandonModal.jsx';
+import SidePanel from './components/SidePanel.jsx';
+import TopActions from './components/TopActions.jsx';
+import GameBar from './components/GameBar.jsx';
+import ToolsCard from './components/ToolsCard.jsx';
+import { StatsModal, AchievementsModal, HelpModal, SettingsModal } from './components/Panels.jsx';
+import Tour, { tourSeen } from './components/Tour.jsx';
+import { PlaySolidIcon, LogoMark } from './components/Icons.jsx';
 import {
   generatePuzzle,
   findConflicts,
@@ -18,9 +24,13 @@ import {
   DIFFICULTIES,
 } from './logic/sudoku.js';
 import { commit, undo, redo, lastIndex } from './logic/history.js';
+import { loadSave, writeSave, clearSave } from './logic/savegame.js';
 import { emptyNotes, toggleNote, placeValue, eraseCell } from './logic/notes.js';
 import { useTimer } from './hooks/useTimer.js';
 import { useTheme } from './hooks/useTheme.js';
+import { useStats } from './hooks/useStats.js';
+import { useSound } from './hooks/useSound.js';
+import { completionsAt } from './logic/completion.js';
 import './App.css';
 
 const DIFFICULTY_KEY = 'sudoku.difficulty';
@@ -75,13 +85,21 @@ const MAX_HINTS = 3; // her oyunda ipucu hakkı
 const MAX_MISTAKES = 3; // bu kadar hatada oyun biter
 
 export default function App() {
-  const [difficulty, setDifficulty] = useState(loadDifficulty);
-  const [game, setGame] = useState(() => createGame(difficulty));
+  // Yarım kalmış oyun varsa kaldığı yerden açılır (sadece ilk çizimde okunur)
+  const [saved] = useState(loadSave);
+  const [difficulty, setDifficulty] = useState(() => saved?.difficulty ?? loadDifficulty());
+  const [game, setGame] = useState(() => saved?.game ?? createGame(difficulty));
   const [selected, setSelected] = useState(null);
-  const [status, setStatus] = useState('ready'); // 'ready' | 'playing' | 'paused' | 'won' | 'lost'
+  // 'ready' | 'playing' | 'paused' | 'won' | 'lost' — başlanmış kayıt "durduruldu" olarak gelir
+  const [status, setStatus] = useState(() => (saved?.started ? 'paused' : 'ready'));
   const [notesMode, setNotesMode] = useState(false); // açıkken rakamlar not olarak yazılır
-  const { seconds, reset } = useTimer(status === 'playing');
-  const { theme, toggleTheme } = useTheme();
+  const { seconds, reset } = useTimer(status === 'playing', saved?.seconds ?? 0);
+  const { theme, chooseTheme } = useTheme();
+  const { stats, record, resetStats } = useStats();
+  const { sound, setSound, play } = useSound();
+  // 'tour' | 'stats' | 'achievements' | 'help' | 'settings' | null — ilk açılışta rehberli tur gösterilir
+  const [panel, setPanel] = useState(() => (tourSeen() ? null : 'tour'));
+  const [newAchievements, setNewAchievements] = useState([]);
 
   const { puzzle, board, solution, hintsUsed, hint, mistakes } = game;
   const hintsLeft = MAX_HINTS - hintsUsed;
@@ -111,7 +129,15 @@ export default function App() {
     [reset],
   );
 
-  const newGame = useCallback(() => startNewGame(difficulty), [startNewGame, difficulty]);
+  // Seviyeyi ayarlayıp (hatırlayarak) o seviyede yeni bulmaca açar
+  const switchTo = useCallback(
+    (level) => {
+      setDifficulty(level);
+      saveDifficulty(level);
+      startNewGame(level);
+    },
+    [startNewGame],
+  );
 
   // Aynı bulmacayı baştan dene (hata, ipucu ve süre sıfırlanır)
   const retry = useCallback(() => {
@@ -121,15 +147,6 @@ export default function App() {
     reset();
   }, [reset]);
 
-  // Seviye değişince o seviyede yeni bulmaca açılır
-  const changeDifficulty = useCallback(
-    (level) => {
-      setDifficulty(level);
-      saveDifficulty(level);
-      startNewGame(level);
-    },
-    [startNewGame],
-  );
 
   // Başlat → oyna, oynarken → durdur, durdurulmuşken → devam et
   const toggleRun = useCallback(() => {
@@ -199,14 +216,68 @@ export default function App() {
 
   const closeHint = useCallback(() => setGame((g) => ({ ...g, hint: null })), []);
 
+  // Oyun bitti mi? Bittiyse sonucu istatistiklere işle.
   useEffect(() => {
     if (status !== 'playing') return;
-    if (mistakes >= MAX_MISTAKES) setStatus('lost');
-    else if (isComplete(board)) setStatus('won');
+    const won = mistakes < MAX_MISTAKES && isComplete(board);
+    if (mistakes < MAX_MISTAKES && !won) return;
+    setStatus(won ? 'won' : 'lost');
+    const unlocked = record({ difficulty, won, seconds, mistakes, hintsUsed });
+    setNewAchievements(won ? unlocked : []);
+    // seconds bilerek bağımlılık değil: süre her saniye değişir, sonuç sadece tahta/hata değişince kontrol edilir
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [board, status, mistakes]);
+
+  // Ses efektleri: oyun durumundaki değişikliğe bakıp hangi sesin çalacağına karar verir.
+  // (Hamle kodunun içine ses koymak yerine sonuçtan çıkarmak, geri al / ipucu gibi her yolu kapsar.)
+  const prevGameRef = useRef(game);
+  useEffect(() => {
+    const prev = prevGameRef.current;
+    prevGameRef.current = game;
+    if (prev === game || prev.puzzle !== game.puzzle) return; // yeni oyun: sessiz
+    if (game.mistakes > prev.mistakes) {
+      if (game.mistakes < MAX_MISTAKES) play('error'); // son hatada "kaybetme" sesi çalar
+      return;
+    }
+    if (game.hintsUsed > prev.hintsUsed) return play('hint');
+
+    const undid = game.past.length === prev.past.length - 1 && game.future.length === prev.future.length + 1;
+    const redoEntry = prev.future[prev.future.length - 1];
+    const redid =
+      game.future.length === prev.future.length - 1 && redoEntry?.board === game.board && redoEntry?.notes === game.notes;
+    if (undid || redid) return play('undo');
+    if (game.past.length !== prev.past.length + 1) return; // tekrar dene, ipucunu kapatma vb.
+
+    // Yeni hamle
+    const index = lastIndex(game.past);
+    if (game.board[index] === prev.board[index]) {
+      // sadece not değişti: not eklendiyse "not", silindiyse "sil"
+      return play(game.notes[index] & ~prev.notes[index] ? 'note' : 'erase');
+    }
+    if (game.board[index] === 0) return play('erase');
+    const done = completionsAt(game.board, game.solution, index);
+    if (done.solved) return; // kazanma sesi aşağıda
+    play(done.digit ? 'digit' : done.units > 0 ? 'unit' : 'place');
+  }, [game, play]);
+
+  const prevStatusRef = useRef(status);
+  useEffect(() => {
+    if (status !== prevStatusRef.current) {
+      if (status === 'won') play('win');
+      else if (status === 'lost') play('lose');
+    }
+    prevStatusRef.current = status;
+  }, [status, play]);
+
+  // Oyun sürerken her değişiklikte kaydet; bitince kaydı sil
+  useEffect(() => {
+    if (status === 'won' || status === 'lost') clearSave();
+    else writeSave({ difficulty, game, seconds, status });
+  }, [difficulty, game, seconds, status]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (panel) return; // pencere açıkken oyun tuşları çalışmaz
       if (e.key === ' ' && status !== 'won' && status !== 'lost') {
         e.preventDefault();
         toggleRun();
@@ -248,63 +319,140 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [status, setCell, toggleRun, takeHint, undoMove, redoMove, toggleNotesMode, counts]);
+  }, [status, setCell, toggleRun, takeHint, undoMove, redoMove, toggleNotesMode, counts, panel]);
 
-  const overlay = status === 'ready' || status === 'paused';
+  // Menüden pencere açınca oyun duraklar (süre boşa akmasın)
+  const openPanel = useCallback((name) => {
+    setPanel(name);
+    setStatus((s) => (s === 'playing' ? 'paused' : s));
+  }, []);
+  const closePanel = useCallback(() => setPanel(null), []);
+
+  // Tur bitince: son adımda "Başla" dendiyse oyun başlar, "Geç" dendiyse olduğu gibi kalır
+  const closeTour = useCallback((start) => {
+    setPanel(null);
+    if (start) setStatus((s) => (s === 'ready' || s === 'paused' ? 'playing' : s));
+  }, []);
+
+  // Hamle yapılmış (rakam/not yazılmış, ipucu alınmış ya da hata yapılmış) yarım oyun var mı?
+  const inProgress =
+    (status === 'playing' || status === 'paused') &&
+    (game.past.length > 0 || game.future.length > 0 || hintsUsed > 0 || mistakes > 0);
+  const [pendingLevel, setPendingLevel] = useState(null); // onay bekleyen yeni oyunun seviyesi
+
+  // Yeni oyun / seviye değişimi: yarım oyun varsa önce sor, çünkü bırakılan oyun kayıp sayılır
+  const requestNewGame = useCallback(
+    (level) => {
+      if (!inProgress) {
+        switchTo(level);
+        return;
+      }
+      setPendingLevel(level);
+      openPanel('abandon');
+    },
+    [inProgress, switchTo, openPanel],
+  );
+  const newGame = useCallback(() => requestNewGame(difficulty), [requestNewGame, difficulty]);
+
+  const confirmAbandon = useCallback(() => {
+    record({ difficulty, won: false, seconds, mistakes, hintsUsed });
+    setPanel(null);
+    switchTo(pendingLevel);
+  }, [record, difficulty, seconds, mistakes, hintsUsed, switchTo, pendingLevel]);
+
+  const touring = panel === 'tour';
+  // Tur sırasında tahta bulanık olmasın ki anlatılan yerler görünsün
+  const overlay = (status === 'ready' || status === 'paused') && !touring;
+  const playing = status === 'playing';
 
   return (
     <main className="app">
-      <Header
-        seconds={seconds}
-        status={status}
-        difficulty={difficulty}
-        onDifficultyChange={changeDifficulty}
-        onToggle={toggleRun}
-        onNewGame={newGame}
-        hintsLeft={hintsLeft}
-        onHint={takeHint}
-        mistakes={mistakes}
-        maxMistakes={MAX_MISTAKES}
-        canUndo={status === 'playing' && game.past.length > 0}
-        canRedo={status === 'playing' && game.future.length > 0}
-        onUndo={undoMove}
-        onRedo={redoMove}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        notesMode={notesMode}
-        onToggleNotes={toggleNotesMode}
-      />
-      <div className="game-area">
-        <div className="board-wrap">
-          <Board
-            board={board}
-            notes={game.notes}
-            puzzle={puzzle}
-            hintIndex={hint && status === 'playing' ? hint.index : null}
-            selected={selected}
-            conflicts={errors}
-            onSelect={setSelected}
-          />
-          {overlay && (
-            <div className="board-overlay">
-              <button type="button" className="overlay-button" onClick={toggleRun}>
-                <PlayIcon />
-                {status === 'ready' ? 'Başlat' : 'Devam et'}
-              </button>
-              {status === 'paused' && <p>Oyun durduruldu</p>}
-            </div>
-          )}
+      <LogoMark className="logo-mark corner-mark top" />
+      <LogoMark className="logo-mark corner-mark bottom" />
+      <TopActions onOpen={openPanel} />
+
+      <SidePanel onNewGame={newGame} onOpen={openPanel} />
+
+      <section className="center" aria-label="Oyun tahtası">
+        <GameBar
+          difficulty={difficulty}
+          onDifficultyChange={requestNewGame}
+          seconds={seconds}
+          mistakes={mistakes}
+          maxMistakes={MAX_MISTAKES}
+          status={status}
+          onToggle={toggleRun}
+        />
+        <div className="board-card">
+          <div className="board-wrap">
+            <Board
+              board={board}
+              notes={game.notes}
+              puzzle={puzzle}
+              hintIndex={hint && playing ? hint.index : null}
+              selected={selected}
+              conflicts={errors}
+              onSelect={setSelected}
+            />
+            {overlay && (
+              <div className="board-overlay">
+                <button type="button" className="overlay-button" onClick={toggleRun}>
+                  <PlaySolidIcon />
+                  {status === 'ready' ? 'Başlat' : 'Devam et'}
+                </button>
+                {status === 'paused' && <p>Oyun durduruldu</p>}
+              </div>
+            )}
+          </div>
         </div>
-        <NumberPad counts={counts} onInput={setCell} disabled={status !== 'playing'} notesMode={notesMode} />
-      </div>
-      {hint && status === 'playing' && <HintMessage hint={hint} onClose={closeHint} />}
-      <p className="hint">
-        Hücre seç, klavyeden 1–9 yaz. Sil: Backspace · Hareket: ok tuşları · Durdur/Devam: Boşluk · İpucu: H · Not modu: N · Geri/İleri al: Ctrl+Z / Ctrl+Y
-      </p>
+        {hint && playing && <HintMessage hint={hint} onClose={closeHint} />}
+      </section>
+
+      <aside className="pad-col" aria-label="Rakamlar ve araçlar">
+        <NumberPad counts={counts} onInput={setCell} disabled={!playing} notesMode={notesMode} />
+        <ToolsCard
+          disabled={!playing}
+          notesMode={notesMode}
+          onToggleNotes={toggleNotesMode}
+          onErase={() => setCell(0)}
+          canUndo={playing && game.past.length > 0}
+          canRedo={playing && game.future.length > 0}
+          onUndo={undoMove}
+          onRedo={redoMove}
+          hintsLeft={hintsLeft}
+          onHint={takeHint}
+        />
+      </aside>
+
       {status === 'won' && (
-        <WinModal seconds={seconds} hintsUsed={hintsUsed} mistakes={mistakes} onNewGame={newGame} />
+        <WinModal
+          seconds={seconds}
+          hintsUsed={hintsUsed}
+          mistakes={mistakes}
+          newAchievements={newAchievements}
+          onNewGame={newGame}
+        />
       )}
       {status === 'lost' && <LoseModal maxMistakes={MAX_MISTAKES} onRetry={retry} onNewGame={newGame} />}
+
+      {panel === 'stats' && <StatsModal stats={stats} onClose={closePanel} />}
+      {panel === 'achievements' && <AchievementsModal stats={stats} onClose={closePanel} />}
+      {panel === 'help' && <HelpModal onClose={closePanel} onStartTour={() => setPanel('tour')} />}
+      {touring && <Tour onClose={closeTour} />}
+      {panel === 'abandon' && (
+        <AbandonModal streak={stats.streak} onConfirm={confirmAbandon} onCancel={closePanel} />
+      )}
+      {panel === 'settings' && (
+        <SettingsModal
+          theme={theme}
+          onThemeChange={chooseTheme}
+          sound={sound}
+          onSoundChange={setSound}
+          onPreviewSound={() => play('place')}
+          onResetStats={resetStats}
+          onClose={closePanel}
+        />
+      )}
     </main>
   );
 }

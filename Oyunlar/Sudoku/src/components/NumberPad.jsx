@@ -1,7 +1,7 @@
 import { SIZE } from '../logic/sudoku.js';
 
 /**
- * Sağdaki dikey sayı listesi.
+ * Sağdaki 3×3 sayı tuşları.
  * Bir rakam tahtada 9 kez yer alınca tamamlanmış sayılır: pasif olur ve üzeri çizilir.
  */
 export default function NumberPad({ counts, onInput, disabled, notesMode }) {
@@ -22,9 +22,6 @@ export default function NumberPad({ counts, onInput, disabled, notesMode }) {
           </button>
         );
       })}
-      <button type="button" className="erase" onClick={() => onInput(0)} disabled={disabled}>
-        Sil
-      </button>
     </div>
   );
 }
